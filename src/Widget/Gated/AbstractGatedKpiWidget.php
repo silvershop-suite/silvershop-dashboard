@@ -1,0 +1,33 @@
+<?php
+
+declare(strict_types=1);
+
+namespace SilverShop\Dashboard\Widget\Gated;
+
+use SilverShop\Dashboard\Widget\AbstractWidget;
+
+/**
+ * Base for the module-gated KPI tiles on the dashboard's bottom row (low stock, reviews to moderate,
+ * carts recovered, newsletter signups). Each tile only lights up when its backing module is installed —
+ * {@link self::isAvailable()} is a {@link class_exists()} check on {@link self::backingClass()} — so the
+ * dashboard stays inert for shops that don't run that feature.
+ *
+ * Subclasses just name their backing class and compute getData(); rendering is the shared KPI card.
+ */
+abstract class AbstractGatedKpiWidget extends AbstractWidget
+{
+    public function getColumns(): int
+    {
+        return 3;
+    }
+
+    /**
+     * Fully-qualified class name whose presence means the backing module is installed.
+     */
+    abstract protected function backingClass(): string;
+
+    public function isAvailable(): bool
+    {
+        return class_exists($this->backingClass());
+    }
+}

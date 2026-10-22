@@ -1,0 +1,466 @@
+/* silvershop/dashboard — a thin skin on top of silvershop/cms-ui.
+ *
+ * This file does NOT define a colour system: it reuses cms-ui's tokens (--ss-panel-*, --ss-gutter,
+ * --ss-badge-*), which alias the admin's own --bs-* properties, so the dashboard blends with the stock
+ * Silverstripe 6 admin and inherits its dark mode for free. Only a small --ssd-* layer is added for the
+ * dashboard-specific micro-components (KPI tile, delta pill, chart heights). Units are `em` — the admin's
+ * startup theme sets the root font-size to 62.5% (10px), which makes `rem` render tiny inside a module
+ * stylesheet (see cms-ui). Every rule is scoped under .ssd-dashboard so nothing leaks into other sections.
+ */
+
+.ssd-dashboard {
+    /* --ssd-* layered on top of cms-ui's --ss-* (which fall back to the admin's --bs-*). */
+    --ssd-gutter: var(--ss-gutter, 1.25em);
+    --ssd-panel-bg: var(--ss-panel-bg, var(--bs-body-bg, #fff));
+    --ssd-panel-border: var(--ss-panel-border, var(--bs-border-color, #ced5e1));
+    --ssd-panel-radius: var(--ss-panel-radius, var(--bs-border-radius, 0.23em));
+    --ssd-head-bg: var(--ss-panel-head-bg, var(--bs-tertiary-bg, #f4f6f8));
+    --ssd-title: var(--ss-panel-title-color, var(--bs-body-color, #43536d));
+    --ssd-muted: var(--ss-panel-muted, var(--bs-secondary-color, #74809a));
+    --ssd-accent: var(--bs-primary, #005a93);
+
+    /* Chart colours — overridable by a theme. The line/area accent is the admin LINK blue (not
+       --bs-primary, which is a green in this theme); the status bars + sparklines reuse the cms-ui
+       --ss-badge-* tokens, so those are themeable too. dashboard.js reads these at render time. */
+    --ssd-chart-accent: #0b6fb8;
+    --ssd-chart-accent-fill: rgba(11, 111, 184, 0.12);
+    --ssd-chart-grid: rgba(0, 0, 0, 0.08);
+}
+
+/* Dark mode: lighter accent for contrast (the admin sets data-bs-theme on <html>). */
+html[data-bs-theme="dark"] .ssd-dashboard {
+    --ssd-chart-accent: #52a7e4;
+    --ssd-chart-accent-fill: rgba(82, 167, 228, 0.16);
+    --ssd-chart-grid: rgba(255, 255, 255, 0.12);
+}
+
+/* ------------------------------------------------------------------ *
+ * Header controls (date-range + compare). Sits in the admin content header's tab slot.
+ * ------------------------------------------------------------------ */
+.ssd-dashboard .ssd-controls-wrapper {
+    display: flex;
+    align-items: center;
+    padding: 0 1em;
+}
+
+.ssd-dashboard .ssd-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6em;
+    margin: 0;
+}
+
+.ssd-dashboard .ssd-controls__label {
+    margin: 0;
+    font-size: 0.9em;
+    color: var(--ssd-muted);
+}
+
+.ssd-dashboard .ssd-controls__select,
+.ssd-dashboard .ssd-controls__date {
+    padding: 0.3em 0.5em;
+    font-size: 0.95em;
+    color: var(--ssd-title);
+    background: var(--ssd-panel-bg);
+    border: 1px solid var(--ssd-panel-border);
+    border-radius: var(--ssd-panel-radius);
+}
+
+.ssd-dashboard .ssd-controls__custom {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+}
+
+.ssd-dashboard .ssd-controls__custom[hidden] {
+    display: none;
+}
+
+.ssd-dashboard .ssd-controls__sep {
+    color: var(--ssd-muted);
+}
+
+.ssd-dashboard .ssd-controls__compare {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    margin: 0;
+    font-size: 0.9em;
+    color: var(--ssd-muted);
+    white-space: nowrap;
+}
+
+.ssd-dashboard .ssd-controls__apply {
+    margin: 0;
+}
+
+/* ------------------------------------------------------------------ *
+ * Scroll body + the responsive 12-column grid.
+ * ------------------------------------------------------------------ */
+.ssd-dashboard .ssd-scroll {
+    overflow-y: auto;
+    padding: var(--ssd-gutter);
+}
+
+.ssd-dashboard .ssd-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: var(--ssd-gutter);
+    align-items: stretch;
+}
+
+/* Column spans (bare, always-on; the whole grid stacks on phones below). */
+.ssd-dashboard .ssd-col-1 { grid-column: span 1; }
+.ssd-dashboard .ssd-col-2 { grid-column: span 2; }
+.ssd-dashboard .ssd-col-3 { grid-column: span 3; }
+.ssd-dashboard .ssd-col-4 { grid-column: span 4; }
+.ssd-dashboard .ssd-col-5 { grid-column: span 5; }
+.ssd-dashboard .ssd-col-6 { grid-column: span 6; }
+.ssd-dashboard .ssd-col-7 { grid-column: span 7; }
+.ssd-dashboard .ssd-col-8 { grid-column: span 8; }
+.ssd-dashboard .ssd-col-9 { grid-column: span 9; }
+.ssd-dashboard .ssd-col-10 { grid-column: span 10; }
+.ssd-dashboard .ssd-col-11 { grid-column: span 11; }
+.ssd-dashboard .ssd-col-12 { grid-column: span 12; }
+
+/* Tablet: fold to a 6-column grid so halves become full width but quarters pair up. */
+@media (max-width: 1200px) {
+    .ssd-dashboard .ssd-grid { grid-template-columns: repeat(6, 1fr); }
+    .ssd-dashboard [class*="ssd-col-"] { grid-column: span 6; }
+    .ssd-dashboard .ssd-col-4 { grid-column: span 3; }
+}
+
+/* Phone: single column. */
+@media (max-width: 767.98px) {
+    .ssd-dashboard .ssd-grid { grid-template-columns: 1fr; }
+    .ssd-dashboard [class*="ssd-col-"] { grid-column: span 1; }
+    .ssd-dashboard .ssd-controls { width: 100%; }
+}
+
+/* ------------------------------------------------------------------ *
+ * Panel card — same visual language as cms-ui's .ss-panel, drawn on the shared tokens.
+ * ------------------------------------------------------------------ */
+.ssd-dashboard .ssd-panel {
+    display: flex;
+    flex-direction: column;
+    background: var(--ssd-panel-bg);
+    border: 1px solid var(--ssd-panel-border);
+    border-radius: var(--ssd-panel-radius);
+    overflow: hidden;
+}
+
+.ssd-dashboard .ssd-panel__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75em;
+    padding: 0.7em 1em;
+    background: var(--ssd-head-bg);
+    border-bottom: 1px solid var(--ssd-panel-border);
+}
+
+.ssd-dashboard .ssd-panel__title {
+    margin: 0;
+    font-size: 1em;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--ssd-title);
+}
+
+.ssd-dashboard .ssd-panel__meta {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6em;
+}
+
+.ssd-dashboard .ssd-panel__value {
+    font-size: 1.2em;
+    font-weight: 600;
+    color: var(--ssd-title);
+}
+
+.ssd-dashboard .ssd-panel__body {
+    flex: 1 1 auto;
+    padding: 1em;
+}
+
+.ssd-dashboard .ssd-panel__body--flush {
+    padding: 0;
+    overflow-x: auto;
+}
+
+/* ------------------------------------------------------------------ *
+ * KPI tile — the design's 2-column × 4-row grid: label (full width), big number (left) with the
+ * sparkline to its right (spanning the number + pill rows), delta pill (left), sub caption (full width).
+ * The whole tile is rendered by DashboardKpiField; the KPI panel hides its cms-ui head (label is in here).
+ * ------------------------------------------------------------------ */
+.ssd-dashboard .ssd-kpi {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+        "label label"
+        "value spark"
+        "pill  spark"
+        "sub   sub";
+    column-gap: 0.6em;
+    align-items: start;
+}
+
+.ssd-dashboard .ssd-kpi__label {
+    grid-area: label;
+    color: var(--ssd-muted);
+    font-size: 0.85em;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+.ssd-dashboard .ssd-kpi__value {
+    grid-area: value;
+    margin-top: 0.15em;
+    font-size: 2.2em;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--ssd-title);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Sparkline, bottom-right, aligned with the number + pill (hidden until dashboard.js mounts Chart.js). */
+.ssd-dashboard .ssd-kpi__spark {
+    grid-area: spark;
+    align-self: end;
+    justify-self: end;
+    width: 7em;
+}
+
+/* Delta / note pill — the design's own fully-rounded pill (NOT the global cms-ui .ss-badge): colours
+   come from the cms-ui --ss-badge-* tokens (which alias the design's ok / bad / neutral / info). */
+.ssd-dashboard .ssd-kpi__pill {
+    grid-area: pill;
+    align-self: start;
+    margin-top: 0.3em;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2em;
+    width: max-content;
+    padding: 0.14em 0.55em;
+    border-radius: 999px;
+    font-size: 0.82em;
+    font-weight: 650;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+.ssd-dashboard .ssd-kpi__pill--success { color: var(--ss-badge-success); background: var(--ss-badge-success-bg); }
+.ssd-dashboard .ssd-kpi__pill--danger  { color: var(--ss-badge-danger);  background: var(--ss-badge-danger-bg); }
+.ssd-dashboard .ssd-kpi__pill--neutral { color: var(--ss-badge-neutral); background: var(--ss-badge-neutral-bg); }
+.ssd-dashboard .ssd-kpi__pill--info    { color: var(--ss-badge-info);    background: var(--ss-badge-info-bg); }
+
+/* Placeholder pill shown when there is no comparison delta yet (keeps the design's layout intact). */
+.ssd-dashboard .ssd-kpi__pill--empty {
+    color: var(--ss-badge-neutral);
+    background: var(--ss-badge-neutral-bg);
+    opacity: 0.5;
+}
+
+.ssd-dashboard .ssd-kpi__sub {
+    grid-area: sub;
+    margin: 0.3em 0 0;
+    font-size: 0.8em;
+    color: var(--ssd-muted);
+}
+
+/* KPI panels carry no cms-ui head bar — the label lives inside the tile, as in the design. */
+.ssd-dashboard .ssd-panel--kpi .ss-panel__head {
+    display: none;
+}
+
+/* Delta pill — rendered as a cms-ui .ss-badge (semantic colour), with a direction arrow in front. */
+.ssd-dashboard .ssd-delta::before {
+    margin-right: 0.25em;
+    font-weight: 700;
+}
+.ssd-dashboard .ssd-delta--up::before { content: "\2191"; }   /* ↑ */
+.ssd-dashboard .ssd-delta--down::before { content: "\2193"; } /* ↓ */
+.ssd-dashboard .ssd-delta--flat::before { content: "\2192"; } /* → */
+.ssd-dashboard .ssd-delta--new::before { content: ""; }
+
+/* ------------------------------------------------------------------ *
+ * Skeleton step — a panel laid out before its component lands. Give the empty body a minimum height so
+ * the card reads as a real (empty) panel; the modifier is dropped as each panel is filled.
+ * ------------------------------------------------------------------ */
+.ssd-dashboard .ssd-panel--placeholder .ss-panel__body {
+    min-height: 6em;
+}
+
+/* ------------------------------------------------------------------ *
+ * Charts — a canvas with a no-JS / no-Chart.js table fallback. Default: show the fallback and hide the
+ * canvas; dashboard.js adds .ssd-has-chart once a chart renders, flipping the two. So a working Chart.js
+ * shows the chart, while no JS or the vendored stub gracefully shows the data table instead.
+ * ------------------------------------------------------------------ */
+.ssd-dashboard .ssd-chart {
+    position: relative;
+}
+
+.ssd-dashboard .ssd-chart__canvas {
+    display: none;
+    width: 100% !important;
+}
+
+.ssd-dashboard .ssd-chart.ssd-has-chart .ssd-chart__canvas {
+    display: block;
+}
+
+.ssd-dashboard .ssd-chart.ssd-has-chart .ssd-chart__fallback {
+    display: none;
+}
+
+/* Chart heights (the container sizes the responsive canvas). */
+.ssd-dashboard .ssd-chart--line.ssd-has-chart { height: 16em; }
+.ssd-dashboard .ssd-chart--bar.ssd-has-chart { height: 18em; }
+.ssd-dashboard .ssd-chart--spark { height: 3em; }
+.ssd-dashboard .ssd-chart--spark.ssd-has-chart { height: 3em; }
+
+/* ------------------------------------------------------------------ *
+ * Tables (top products, recent orders, chart fallbacks).
+ * ------------------------------------------------------------------ */
+.ssd-dashboard .ssd-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95em;
+}
+
+.ssd-dashboard .ssd-table th,
+.ssd-dashboard .ssd-table td {
+    padding: 0.55em 1em;
+    text-align: left;
+    border-bottom: 1px solid var(--ssd-panel-border);
+    color: var(--ssd-title);
+}
+
+.ssd-dashboard .ssd-table thead th {
+    font-size: 0.8em;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--ssd-muted);
+    background: var(--ssd-head-bg);
+}
+
+.ssd-dashboard .ssd-table tbody tr:last-child th,
+.ssd-dashboard .ssd-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.ssd-dashboard .ssd-num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.ssd-dashboard .ssd-chart__fallback {
+    margin-top: 0.5em;
+}
+
+/* ------------------------------------------------------------------ *
+ * Empty / meta text.
+ * ------------------------------------------------------------------ */
+.ssd-dashboard .ssd-empty {
+    margin: 0;
+    padding: 1.5em;
+    color: var(--ssd-muted);
+    text-align: center;
+}
+
+.ssd-dashboard .ssd-updated {
+    margin: var(--ssd-gutter) 0 0;
+    font-size: 0.8em;
+    color: var(--ssd-muted);
+    text-align: right;
+}
+
+/* ------------------------------------------------------------------ *
+ * Compact list (DashboardListField) — the design's tight data table with clickable rows. A lightweight
+ * stand-in for a GridField on at-a-glance panels; the panel header links out to the full admin.
+ * ------------------------------------------------------------------ */
+.ssd-dashboard .ssd-list {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9em;
+}
+
+.ssd-dashboard .ssd-list th {
+    text-align: left;
+    color: var(--ssd-muted);
+    font-weight: 600;
+    font-size: 0.78em;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    padding: 0 0.6em 0.5em;
+    border-bottom: 1px solid var(--ssd-panel-border);
+    white-space: nowrap;
+}
+
+.ssd-dashboard .ssd-list td {
+    padding: 0.5em 0.6em;
+    border-bottom: 1px solid var(--ssd-panel-border);
+    color: var(--ssd-title);
+    white-space: nowrap;
+}
+
+.ssd-dashboard .ssd-list tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.ssd-dashboard .ssd-list__cell--right {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.ssd-dashboard .ssd-list__link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.ssd-dashboard .ssd-list__link:hover {
+    text-decoration: underline;
+}
+
+.ssd-dashboard .ssd-list__row--link {
+    cursor: pointer;
+}
+
+.ssd-dashboard .ssd-list__row--link:hover td {
+    background: var(--ssd-head-bg);
+}
+
+.ssd-dashboard .ssd-list__empty {
+    margin: 0;
+    padding: 1em 0;
+    color: var(--ssd-muted);
+    font-size: 0.9em;
+}
+
+/* Status badge in a list cell — the same rounded pill as the KPI delta pill, coloured per variant. */
+.ssd-dashboard .ssd-list__badge {
+    display: inline-block;
+    padding: 0.1em 0.5em;
+    border-radius: 999px;
+    font-size: 0.85em;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.ssd-dashboard .ssd-list__badge--success { color: var(--ss-badge-success); background: var(--ss-badge-success-bg); }
+.ssd-dashboard .ssd-list__badge--danger  { color: var(--ss-badge-danger);  background: var(--ss-badge-danger-bg); }
+.ssd-dashboard .ssd-list__badge--warning { color: var(--ss-badge-warning); background: var(--ss-badge-warning-bg); }
+.ssd-dashboard .ssd-list__badge--info    { color: var(--ss-badge-info);    background: var(--ss-badge-info-bg); }
+.ssd-dashboard .ssd-list__badge--neutral { color: var(--ss-badge-neutral); background: var(--ss-badge-neutral-bg); }
+
+/* Panel header "view all →" action link (cms-ui PanelField actions slot). */
+.ssd-dashboard .ssd-panel__action {
+    font-size: 0.85em;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}

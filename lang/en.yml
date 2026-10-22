@@ -1,0 +1,45 @@
+en:
+  SilverShop\Dashboard\DashboardAdmin:
+    MENUTITLE: 'Dashboard'
+    PERIOD: 'Period'
+    FROM: 'From date'
+    TO: 'To date'
+    COMPARE: 'Compare to previous'
+    APPLY: 'Apply'
+    RANGE_TODAY: 'Today'
+    RANGE_7: 'Last 7 days'
+    RANGE_30: 'Last 30 days'
+    RANGE_CUSTOM: 'Custom'
+    NOWIDGETS: 'No dashboard widgets are available to you.'
+    UPDATED: 'Updated {time}'
+  SilverShop\Dashboard\Security\DashboardPermissionProvider:
+    ACCESS_DASHBOARD: 'Access the shop dashboard'
+    ACCESS_DASHBOARD_HELP: 'Allow viewing the shop dashboard section and its KPI / chart widgets.'
+    CATEGORY: 'Shop'
+  SilverShop\Dashboard\Widget\AbstractWidget:
+    DELTA_NEW: 'new'
+  SilverShop\Dashboard\Widget\Core\RevenueWidget:
+    TITLE: 'Revenue'
+  SilverShop\Dashboard\Widget\Core\OrdersWidget:
+    TITLE: 'Orders'
+  SilverShop\Dashboard\Widget\Core\AverageOrderValueWidget:
+    TITLE: 'Average order value'
+  SilverShop\Dashboard\Widget\Core\PendingFulfilmentWidget:
+    TITLE: 'Pending fulfilment'
+    CAPTION: 'Paid or processing, awaiting dispatch'
+  SilverShop\Dashboard\Widget\Core\OrderStatusFunnelWidget:
+    TITLE: 'Order status funnel'
+  SilverShop\Dashboard\Widget\Core\TopProductsWidget:
+    TITLE: 'Top products'
+    EMPTY: 'No sales in this period.'
+    COL_PRODUCT: 'Product'
+    COL_UNITS: 'Units'
+    COL_REVENUE: 'Revenue'
+  SilverShop\Dashboard\Widget\Core\RecentOrdersWidget:
+    TITLE: 'Recent orders'
+    EMPTY: 'No orders yet.'
+    COL_REF: 'Reference'
+    COL_CUSTOMER: 'Customer'
+    COL_STATUS: 'Status'
+    COL_PLACED: 'Placed'
+    COL_TOTAL: 'Total'

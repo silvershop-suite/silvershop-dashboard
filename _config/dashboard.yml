@@ -1,0 +1,43 @@
+---
+Name: silvershop-dashboard
+---
+# DashboardAdmin is a LeftAndMain subclass, so it is auto-discovered and added to the CMS menu by
+# CMSMenu (no explicit menu registration needed). Its menu title, icon and priority, and the section
+# permission (SHOP_ACCESS_Dashboard, declared by DashboardPermissionProvider), live on the class.
+#
+# The baseline widgets below read only silvershop/core (a hard dependency), so they are always
+# available. A feature module contributes its own widget by adding one line to this `widgets` map from
+# its own _config, guarded by `moduleexists` — no edits to this module. Example (shipped by the module
+# that owns the data, not here):
+#
+#   ---
+#   Name: silvershop-stock-dashboard
+#   Only:
+#     moduleexists: 'silvershop-suite/stock'
+#   ---
+#   SilverShop\Dashboard\Widget\DashboardWidgetRegistry:
+#     widgets:
+#       low-stock: '%$SilverShop\Stock\Dashboard\LowStockWidget'
+SilverShop\Dashboard\Widget\DashboardWidgetRegistry:
+  widgets:
+    revenue: '%$SilverShop\Dashboard\Widget\Core\RevenueWidget'
+    orders: '%$SilverShop\Dashboard\Widget\Core\OrdersWidget'
+    aov: '%$SilverShop\Dashboard\Widget\Core\AverageOrderValueWidget'
+    pending-fulfilment: '%$SilverShop\Dashboard\Widget\Core\PendingFulfilmentWidget'
+    order-status-funnel: '%$SilverShop\Dashboard\Widget\Core\OrderStatusFunnelWidget'
+    top-products: '%$SilverShop\Dashboard\Widget\Core\TopProductsWidget'
+    recent-orders: '%$SilverShop\Dashboard\Widget\Core\RecentOrdersWidget'
+    # Module-gated KPI tiles (bottom row) — each is inert until its backing module is installed.
+    low-stock: '%$SilverShop\Dashboard\Widget\Gated\LowStockWidget'
+    reviews-to-moderate: '%$SilverShop\Dashboard\Widget\Gated\ReviewsToModerateWidget'
+    carts-recovered: '%$SilverShop\Dashboard\Widget\Gated\CartsRecoveredWidget'
+    newsletter-signups: '%$SilverShop\Dashboard\Widget\Gated\NewsletterSignupsWidget'
+
+---
+Name: silvershop-dashboard-order-cmslink
+---
+# Give Order a real CMSEditLink() (core returns null) so the compact recent-orders list — and any other
+# deep link to an order — resolves to its OrdersAdmin screen. Generic; could live in core / order-admin.
+SilverShop\Model\Order:
+  extensions:
+    - SilverShop\Dashboard\Extension\OrderCMSEditLinkExtension

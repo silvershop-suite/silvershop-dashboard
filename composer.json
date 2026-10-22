@@ -1,0 +1,86 @@
+{
+    "name": "silvershop-suite/dashboard",
+    "description": "A pro CMS admin dashboard for SilverShop (SilverStripe CMS 6): live KPI cards, sparklines and charts over cheap, indexed order aggregates, with a date-range + compare-to-previous control. Every widget is a guarded provider contributed through a DashboardWidget registry, so widgets light up only when their backing module is installed and the member may see them.",
+    "type": "silverstripe-vendormodule",
+    "keywords": [
+        "silverstripe",
+        "silvershop",
+        "ecommerce",
+        "dashboard",
+        "admin",
+        "kpi",
+        "charts",
+        "analytics"
+    ],
+    "license": "BSD-3-Clause",
+    "authors": [
+        {
+            "name": "Remy Vaartjes",
+            "email": "remy@xd.nl",
+            "role": "Lead developer"
+        },
+        {
+            "name": "SilverShop-Suite Contributors"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "silverstripe/framework": "^6.0",
+        "silverstripe/admin": "^3.0",
+        "silvershop/core": "^6",
+        "silvershop-suite/cms-ui": "^6"
+    },
+    "require-dev": {
+        "cambis/silverstan": "^2.1",
+        "silverstripe/recipe-testing": "^4",
+        "silverstripe/sqlite3": "^4",
+        "squizlabs/php_codesniffer": "^3.0"
+    },
+    "suggest": {
+        "silvershop-suite/stock": "Adds a low / out-of-stock dashboard widget when installed.",
+        "silvershop-suite/reviews": "Adds a reviews-to-moderate dashboard widget when installed.",
+        "silvershop-suite/abandoned-cart": "Adds an abandoned-vs-recovered carts dashboard widget when installed.",
+        "silvershop-suite/newsletter": "Adds a newsletter-signups dashboard widget when installed.",
+        "silvershop-suite/withdrawal": "Adds a refunds / returns dashboard widget when installed.",
+        "silvershop-suite/analytics": "Adds traffic and search-term dashboard widgets when installed.",
+        "silvershop-suite/order-admin": "Deep-links the pending-fulfilment widget into the single-order screen and shares its SHOP_MANAGE_ORDERS permission."
+    },
+    "scripts": {
+        "test": "vendor/bin/phpunit",
+        "stan": "vendor/bin/phpstan analyse --configuration=phpstan.neon --memory-limit=-1",
+        "lint": "vendor/bin/phpcs",
+        "lint:fix": "vendor/bin/phpcbf"
+    },
+    "config": {
+        "allow-plugins": {
+            "composer/installers": true,
+            "silverstripe/recipe-plugin": true,
+            "silverstripe/vendor-plugin": true,
+            "php-http/discovery": false
+        }
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.x-dev"
+        },
+        "expose": [
+            "client"
+        ],
+        "project-files-installed": [
+            "behat.yml",
+            "phpunit.xml.dist"
+        ]
+    },
+    "autoload": {
+        "psr-4": {
+            "SilverShop\\Dashboard\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "SilverShop\\Dashboard\\Tests\\": "tests/php/"
+        }
+    },
+    "prefer-stable": true,
+    "minimum-stability": "dev"
+}
