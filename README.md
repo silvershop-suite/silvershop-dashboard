@@ -89,7 +89,7 @@ class LowStockWidget extends AbstractWidget
 ---
 Name: silvershop-stock-dashboard
 Only:
-  moduleexists: 'silvershop-suite/stock'
+  moduleexists: 'silvershop/stock'
 ---
 SilverShop\Dashboard\Widget\DashboardWidgetRegistry:
   widgets:

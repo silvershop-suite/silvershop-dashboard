@@ -37,7 +37,7 @@
         "squizlabs/php_codesniffer": "^3.0"
     },
     "suggest": {
-        "silvershop-suite/stock": "Adds a low / out-of-stock dashboard widget when installed.",
+        "silvershop/stock": "Adds a low / out-of-stock dashboard widget when installed.",
         "silvershop-suite/reviews": "Adds a reviews-to-moderate dashboard widget when installed.",
         "silvershop-suite/abandoned-cart": "Adds an abandoned-vs-recovered carts dashboard widget when installed.",
         "silvershop-suite/newsletter": "Adds a newsletter-signups dashboard widget when installed.",
