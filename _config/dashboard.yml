@@ -41,3 +41,14 @@ Name: silvershop-dashboard-order-cmslink
 SilverShop\Model\Order:
   extensions:
     - SilverShop\Dashboard\Extension\OrderCMSEditLinkExtension
+
+---
+Name: silvershop-dashboard-default-panel
+After:
+  # silverstripe/cms (block 'cmsdefaultadmin') points /admin at the Pages section; load after it so the
+  # shop Dashboard becomes the CMS landing. A project can set default_panel back to CMSMain — or any other
+  # section — in its own app config; this is only the default.
+  - '#cmsdefaultadmin'
+---
+SilverStripe\Admin\AdminRootController:
+  default_panel: SilverShop\Dashboard\DashboardAdmin

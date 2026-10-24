@@ -54,6 +54,12 @@ sections" see it automatically.
 - Widget data is emitted into the page as inert `<script type="application/json">` blocks;
   `client/js/dashboard.js` reads them and mounts Chart.js via `jQuery.entwine` (so charts redraw/tear down
   cleanly across PJAX swaps).
+- **`/admin` lands here.** Installing this module makes the Dashboard the CMS landing section — it sets
+  `SilverStripe\Admin\AdminRootController.default_panel` to `DashboardAdmin`, loaded `After` silverstripe/cms'
+  `cmsdefaultadmin` block (which otherwise points `/admin` at the Pages section). To keep Pages (or any other
+  section) as the landing, override `default_panel` back in your own app config. Note the Dashboard requires
+  the `SHOP_ACCESS_Dashboard` permission, so give it to CMS users who should land here, or point them at a
+  different default panel.
 
 ## Extending: contribute your own widget
 
