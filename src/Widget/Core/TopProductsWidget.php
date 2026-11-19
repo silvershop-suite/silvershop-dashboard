@@ -11,7 +11,7 @@ use SilverStripe\ORM\Queries\SQLSelect;
 
 /**
  * Top products by revenue (and units sold) for the selected window, ranked and limited. Mirrors
- * silvershop/reports' BestSellersByRevenueReport join exactly — the per-line total lives on
+ * silvershop-suite/reports' BestSellersByRevenueReport join exactly — the per-line total lives on
  * SilverShop_OrderAttribute.CalculatedTotal, the quantity on SilverShop_OrderItem, the product link on
  * SilverShop_Product_OrderItem.ProductID, and the title on SiteTree — filtered here to orders paid in
  * the window (rather than the report's placed-status filter) to match the other sales widgets.

@@ -14,7 +14,7 @@ use SilverStripe\Security\PermissionProvider;
  * {@link \SilverShop\Dashboard\DashboardAdmin} sets this as its required_permission_codes, and each
  * baseline widget returns it from requiredPermission(), so a member who can open the dashboard sees the
  * baseline cards. Feature-module widgets may require a narrower permission (e.g. a reviews widget gating
- * on reviews-admin access); order/revenue widgets can later reuse silvershop/order-admin's
+ * on reviews-admin access); order/revenue widgets can later reuse silvershop-suite/order-admin's
  * SHOP_MANAGE_ORDERS when that module is present.
  */
 class DashboardPermissionProvider implements PermissionProvider

@@ -8,7 +8,7 @@ parameters:
         - tests
     ignoreErrors:
         # The gated widgets deep-link to optional backing modules (silvershop/stock,
-        # silvershop/abandoned-cart, silvershop/newsletter, silvershop/reviews) that are not installed
+        # silvershop-suite/abandoned-cart, silvershop-suite/newsletter, silvershop-suite/reviews) that are not installed
         # during analysis. Every reference is guarded at runtime by isAvailable() === class_exists(),
         # so the missing-class reports are expected and safe.
         -

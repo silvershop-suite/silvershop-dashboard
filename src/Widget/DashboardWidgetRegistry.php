@@ -17,7 +17,7 @@ use SilverStripe\Security\Member;
  *     widgets:
  *       low-stock: '%$SilverShop\Stock\Dashboard\LowStockWidget'
  *
- * This mirrors silvershop/newsletter's NewsletterProviderRegistry and silvershop/reviews'
+ * This mirrors silvershop-suite/newsletter's NewsletterProviderRegistry and silvershop-suite/reviews'
  * ReviewProviderRegistry (Configurable + Injectable, a `private static array` config map, all()/get()).
  *
  * {@link self::all()} returns every registered widget (unfiltered), keyed by its identifier.

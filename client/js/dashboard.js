@@ -1,5 +1,5 @@
 /**
- * silvershop/dashboard — chart mounting.
+ * silvershop-suite/dashboard — chart mounting.
  *
  * Each chart widget renders a <canvas> plus an inert <script type="application/json"> payload and a
  * no-JS data table. This script reads the JSON and draws the chart with Chart.js (bundled in
@@ -178,7 +178,7 @@
         } catch (e) {
             container.classList.remove('ssd-has-chart');
             if (window.console && window.console.warn) {
-                window.console.warn('[silvershop/dashboard] chart mount failed', e);
+                window.console.warn('[silvershop-suite/dashboard] chart mount failed', e);
             }
         }
     }

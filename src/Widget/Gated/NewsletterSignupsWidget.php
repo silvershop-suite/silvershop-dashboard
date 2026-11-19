@@ -9,7 +9,7 @@ use SilverShop\Newsletter\Model\NewsletterSubscription;
 
 /**
  * Newsletter signups — confirmed subscriptions in the window, with the compare-to-previous delta. Gated
- * on silvershop/newsletter's {@link NewsletterSubscription}.
+ * on silvershop-suite/newsletter's {@link NewsletterSubscription}.
  */
 class NewsletterSignupsWidget extends AbstractGatedKpiWidget
 {

@@ -8,7 +8,7 @@ use SilverShop\Dashboard\DashboardContext;
 use SilverShop\Reviews\Model\Review;
 
 /**
- * Reviews to moderate — how many product reviews are awaiting approval. Gated on silvershop/reviews'
+ * Reviews to moderate — how many product reviews are awaiting approval. Gated on silvershop-suite/reviews'
  * {@link Review} (which carries an Approved boolean).
  */
 class ReviewsToModerateWidget extends AbstractGatedKpiWidget

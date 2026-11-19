@@ -1,4 +1,4 @@
-/* silvershop/dashboard — a thin skin on top of silvershop/cms-ui.
+/* silvershop-suite/dashboard — a thin skin on top of silvershop-suite/cms-ui.
  *
  * This file does NOT define a colour system: it reuses cms-ui's tokens (--ss-panel-*, --ss-gutter,
  * --ss-badge-*), which alias the admin's own --bs-* properties, so the dashboard blends with the stock
