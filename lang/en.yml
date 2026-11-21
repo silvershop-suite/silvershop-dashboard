@@ -12,6 +12,30 @@ en:
     RANGE_CUSTOM: 'Custom'
     NOWIDGETS: 'No dashboard widgets are available to you.'
     UPDATED: 'Updated {time}'
+    KPI_REVENUE: 'Revenue'
+    KPI_ORDERS: 'Orders'
+    KPI_AOV: 'Average order value'
+    KPI_PENDING: 'Pending fulfilment'
+    REVENUE_OVER_TIME: 'Revenue over time'
+    RECENT_ORDERS: 'Recent orders'
+    ORDER_STATUS_FUNNEL: 'Order status funnel'
+    TOP_PRODUCTS: 'Top products'
+    ORDERS_OVER_TIME: 'Orders over time'
+    ALL_ORDERS: 'All orders →'
+    CAP_REVENUE: 'Paid-order revenue'
+    CAP_ORDERS: 'Paid orders, excl. carts & cancelled'
+    CAP_AOV: 'Revenue ÷ paid orders'
+    CAP_PENDING: 'awaiting dispatch →'
+    NOTE_PENDING: 'Paid + Processing'
+    COL_REFERENCE: 'Order'
+    COL_CUSTOMER: 'Customer'
+    COL_STATUS: 'Status'
+    COL_TOTAL: 'Total'
+    NO_ORDERS: 'No orders yet.'
+  SilverShop\Dashboard\Forms\DashboardChartField:
+    EMPTY: 'No data for this period.'
+  SilverShop\Dashboard\Forms\DashboardListField:
+    EMPTY: 'Nothing to show yet.'
   SilverShop\Dashboard\Security\DashboardPermissionProvider:
     ACCESS_DASHBOARD: 'Access the shop dashboard'
     ACCESS_DASHBOARD_HELP: 'Allow viewing the shop dashboard section and its KPI / chart widgets.'
@@ -43,3 +67,15 @@ en:
     COL_STATUS: 'Status'
     COL_PLACED: 'Placed'
     COL_TOTAL: 'Total'
+  SilverShop\Dashboard\Widget\Gated\CartsRecoveredWidget:
+    TITLE: 'Carts recovered'
+    CAPTION: '%d%% recovery · last 30 days'
+  SilverShop\Dashboard\Widget\Gated\LowStockWidget:
+    TITLE: 'Low / out of stock'
+    CAPTION: 'items at/below threshold'
+  SilverShop\Dashboard\Widget\Gated\NewsletterSignupsWidget:
+    TITLE: 'Newsletter signups'
+    CAPTION: 'last 30 days'
+  SilverShop\Dashboard\Widget\Gated\ReviewsToModerateWidget:
+    TITLE: 'Reviews to moderate'
+    CAPTION: 'pending approval'

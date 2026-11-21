@@ -1,0 +1,81 @@
+it:
+  SilverShop\Dashboard\DashboardAdmin:
+    MENUTITLE: 'Dashboard'
+    PERIOD: 'Periodo'
+    FROM: 'Data di inizio'
+    TO: 'Data di fine'
+    COMPARE: 'Confronta con il periodo precedente'
+    APPLY: 'Applica'
+    RANGE_TODAY: 'Oggi'
+    RANGE_7: 'Ultimi 7 giorni'
+    RANGE_30: 'Ultimi 30 giorni'
+    RANGE_CUSTOM: 'Personalizzato'
+    NOWIDGETS: 'Non è disponibile alcun widget della dashboard.'
+    UPDATED: 'Aggiornato {time}'
+    KPI_REVENUE: 'Fatturato'
+    KPI_ORDERS: 'Ordini'
+    KPI_AOV: 'Valore medio dell''ordine'
+    KPI_PENDING: 'Da evadere'
+    REVENUE_OVER_TIME: 'Andamento del fatturato'
+    RECENT_ORDERS: 'Ordini recenti'
+    ORDER_STATUS_FUNNEL: 'Funnel degli stati ordine'
+    TOP_PRODUCTS: 'Prodotti più venduti'
+    ORDERS_OVER_TIME: 'Andamento degli ordini'
+    ALL_ORDERS: 'Tutti gli ordini →'
+    CAP_REVENUE: 'Fatturato degli ordini pagati'
+    CAP_ORDERS: 'Ordini pagati, esclusi carrelli e annullati'
+    CAP_AOV: 'Fatturato ÷ ordini pagati'
+    CAP_PENDING: 'in attesa di spedizione →'
+    NOTE_PENDING: 'Pagato + In lavorazione'
+    COL_REFERENCE: 'Ordine'
+    COL_CUSTOMER: 'Cliente'
+    COL_STATUS: 'Stato'
+    COL_TOTAL: 'Totale'
+    NO_ORDERS: 'Ancora nessun ordine.'
+  SilverShop\Dashboard\Forms\DashboardChartField:
+    EMPTY: 'Nessun dato per questo periodo.'
+  SilverShop\Dashboard\Forms\DashboardListField:
+    EMPTY: 'Ancora niente da mostrare.'
+  SilverShop\Dashboard\Security\DashboardPermissionProvider:
+    ACCESS_DASHBOARD: 'Accesso alla dashboard del negozio'
+    ACCESS_DASHBOARD_HELP: 'Consente di visualizzare la dashboard del negozio e i relativi widget di KPI e grafici.'
+    CATEGORY: 'Negozio'
+  SilverShop\Dashboard\Widget\AbstractWidget:
+    DELTA_NEW: 'nuovo'
+  SilverShop\Dashboard\Widget\Core\RevenueWidget:
+    TITLE: 'Fatturato'
+  SilverShop\Dashboard\Widget\Core\OrdersWidget:
+    TITLE: 'Ordini'
+  SilverShop\Dashboard\Widget\Core\AverageOrderValueWidget:
+    TITLE: 'Valore medio dell''ordine'
+  SilverShop\Dashboard\Widget\Core\PendingFulfilmentWidget:
+    TITLE: 'Da evadere'
+    CAPTION: 'Pagati o in lavorazione, in attesa di spedizione'
+  SilverShop\Dashboard\Widget\Core\OrderStatusFunnelWidget:
+    TITLE: 'Funnel degli stati ordine'
+  SilverShop\Dashboard\Widget\Core\TopProductsWidget:
+    TITLE: 'Prodotti più venduti'
+    EMPTY: 'Nessuna vendita in questo periodo.'
+    COL_PRODUCT: 'Prodotto'
+    COL_UNITS: 'Unità'
+    COL_REVENUE: 'Fatturato'
+  SilverShop\Dashboard\Widget\Core\RecentOrdersWidget:
+    TITLE: 'Ordini recenti'
+    EMPTY: 'Ancora nessun ordine.'
+    COL_REF: 'Riferimento'
+    COL_CUSTOMER: 'Cliente'
+    COL_STATUS: 'Stato'
+    COL_PLACED: 'Effettuato'
+    COL_TOTAL: 'Totale'
+  SilverShop\Dashboard\Widget\Gated\CartsRecoveredWidget:
+    TITLE: 'Carrelli recuperati'
+    CAPTION: '%d%% recuperati · ultimi 30 giorni'
+  SilverShop\Dashboard\Widget\Gated\LowStockWidget:
+    TITLE: 'Scorte basse / esaurite'
+    CAPTION: 'articoli pari o sotto la soglia'
+  SilverShop\Dashboard\Widget\Gated\NewsletterSignupsWidget:
+    TITLE: 'Iscrizioni alla newsletter'
+    CAPTION: 'ultimi 30 giorni'
+  SilverShop\Dashboard\Widget\Gated\ReviewsToModerateWidget:
+    TITLE: 'Recensioni da moderare'
+    CAPTION: 'in attesa di approvazione'

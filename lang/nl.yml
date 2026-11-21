@@ -1,0 +1,81 @@
+nl:
+  SilverShop\Dashboard\DashboardAdmin:
+    MENUTITLE: 'Dashboard'
+    PERIOD: 'Periode'
+    FROM: 'Begindatum'
+    TO: 'Einddatum'
+    COMPARE: 'Vergelijk met vorige periode'
+    APPLY: 'Toepassen'
+    RANGE_TODAY: 'Vandaag'
+    RANGE_7: 'Laatste 7 dagen'
+    RANGE_30: 'Laatste 30 dagen'
+    RANGE_CUSTOM: 'Aangepast'
+    NOWIDGETS: 'Er zijn geen dashboardwidgets voor u beschikbaar.'
+    UPDATED: 'Bijgewerkt {time}'
+    KPI_REVENUE: 'Omzet'
+    KPI_ORDERS: 'Bestellingen'
+    KPI_AOV: 'Gemiddelde orderwaarde'
+    KPI_PENDING: 'Te verzenden'
+    REVENUE_OVER_TIME: 'Omzetverloop'
+    RECENT_ORDERS: 'Recente bestellingen'
+    ORDER_STATUS_FUNNEL: 'Trechter bestelstatus'
+    TOP_PRODUCTS: 'Topproducten'
+    ORDERS_OVER_TIME: 'Verloop bestellingen'
+    ALL_ORDERS: 'Alle bestellingen →'
+    CAP_REVENUE: 'Omzet uit betaalde bestellingen'
+    CAP_ORDERS: 'Betaalde bestellingen, excl. winkelwagens & geannuleerde'
+    CAP_AOV: 'Omzet ÷ betaalde bestellingen'
+    CAP_PENDING: 'wachten op verzending →'
+    NOTE_PENDING: 'Betaald + In behandeling'
+    COL_REFERENCE: 'Bestelling'
+    COL_CUSTOMER: 'Klant'
+    COL_STATUS: 'Status'
+    COL_TOTAL: 'Totaal'
+    NO_ORDERS: 'Nog geen bestellingen.'
+  SilverShop\Dashboard\Forms\DashboardChartField:
+    EMPTY: 'Geen gegevens voor deze periode.'
+  SilverShop\Dashboard\Forms\DashboardListField:
+    EMPTY: 'Nog niets om te tonen.'
+  SilverShop\Dashboard\Security\DashboardPermissionProvider:
+    ACCESS_DASHBOARD: 'Toegang tot het shopdashboard'
+    ACCESS_DASHBOARD_HELP: 'Geeft toegang tot het shopdashboard en de bijbehorende KPI- en grafiekwidgets.'
+    CATEGORY: 'Shop'
+  SilverShop\Dashboard\Widget\AbstractWidget:
+    DELTA_NEW: 'nieuw'
+  SilverShop\Dashboard\Widget\Core\RevenueWidget:
+    TITLE: 'Omzet'
+  SilverShop\Dashboard\Widget\Core\OrdersWidget:
+    TITLE: 'Bestellingen'
+  SilverShop\Dashboard\Widget\Core\AverageOrderValueWidget:
+    TITLE: 'Gemiddelde orderwaarde'
+  SilverShop\Dashboard\Widget\Core\PendingFulfilmentWidget:
+    TITLE: 'Te verzenden'
+    CAPTION: 'Betaald of in behandeling, wacht op verzending'
+  SilverShop\Dashboard\Widget\Core\OrderStatusFunnelWidget:
+    TITLE: 'Trechter bestelstatus'
+  SilverShop\Dashboard\Widget\Core\TopProductsWidget:
+    TITLE: 'Topproducten'
+    EMPTY: 'Geen verkopen in deze periode.'
+    COL_PRODUCT: 'Product'
+    COL_UNITS: 'Aantal'
+    COL_REVENUE: 'Omzet'
+  SilverShop\Dashboard\Widget\Core\RecentOrdersWidget:
+    TITLE: 'Recente bestellingen'
+    EMPTY: 'Nog geen bestellingen.'
+    COL_REF: 'Referentie'
+    COL_CUSTOMER: 'Klant'
+    COL_STATUS: 'Status'
+    COL_PLACED: 'Geplaatst'
+    COL_TOTAL: 'Totaal'
+  SilverShop\Dashboard\Widget\Gated\CartsRecoveredWidget:
+    TITLE: 'Herstelde winkelwagens'
+    CAPTION: '%d%% hersteld · laatste 30 dagen'
+  SilverShop\Dashboard\Widget\Gated\LowStockWidget:
+    TITLE: 'Lage / geen voorraad'
+    CAPTION: 'artikelen op/onder de drempel'
+  SilverShop\Dashboard\Widget\Gated\NewsletterSignupsWidget:
+    TITLE: 'Nieuwsbriefaanmeldingen'
+    CAPTION: 'laatste 30 dagen'
+  SilverShop\Dashboard\Widget\Gated\ReviewsToModerateWidget:
+    TITLE: 'Te modereren reviews'
+    CAPTION: 'wachten op goedkeuring'

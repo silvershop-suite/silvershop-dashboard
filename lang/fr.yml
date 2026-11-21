@@ -1,0 +1,81 @@
+fr:
+  SilverShop\Dashboard\DashboardAdmin:
+    MENUTITLE: 'Tableau de bord'
+    PERIOD: 'Période'
+    FROM: 'Date de début'
+    TO: 'Date de fin'
+    COMPARE: 'Comparer à la période précédente'
+    APPLY: 'Appliquer'
+    RANGE_TODAY: 'Aujourd''hui'
+    RANGE_7: '7 derniers jours'
+    RANGE_30: '30 derniers jours'
+    RANGE_CUSTOM: 'Personnalisé'
+    NOWIDGETS: 'Aucun widget de tableau de bord ne vous est accessible.'
+    UPDATED: 'Mis à jour {time}'
+    KPI_REVENUE: 'Chiffre d''affaires'
+    KPI_ORDERS: 'Commandes'
+    KPI_AOV: 'Panier moyen'
+    KPI_PENDING: 'À expédier'
+    REVENUE_OVER_TIME: 'Évolution du chiffre d''affaires'
+    RECENT_ORDERS: 'Commandes récentes'
+    ORDER_STATUS_FUNNEL: 'Entonnoir des statuts de commande'
+    TOP_PRODUCTS: 'Meilleurs produits'
+    ORDERS_OVER_TIME: 'Évolution des commandes'
+    ALL_ORDERS: 'Toutes les commandes →'
+    CAP_REVENUE: 'Chiffre d''affaires des commandes payées'
+    CAP_ORDERS: 'Commandes payées, hors paniers & annulations'
+    CAP_AOV: 'CA ÷ commandes payées'
+    CAP_PENDING: 'en attente d''expédition →'
+    NOTE_PENDING: 'Payée + En traitement'
+    COL_REFERENCE: 'Commande'
+    COL_CUSTOMER: 'Client'
+    COL_STATUS: 'Statut'
+    COL_TOTAL: 'Total'
+    NO_ORDERS: 'Aucune commande pour le moment.'
+  SilverShop\Dashboard\Forms\DashboardChartField:
+    EMPTY: 'Aucune donnée pour cette période.'
+  SilverShop\Dashboard\Forms\DashboardListField:
+    EMPTY: 'Rien à afficher pour le moment.'
+  SilverShop\Dashboard\Security\DashboardPermissionProvider:
+    ACCESS_DASHBOARD: 'Accéder au tableau de bord de la boutique'
+    ACCESS_DASHBOARD_HELP: 'Permet de consulter le tableau de bord de la boutique et ses widgets d''indicateurs et de graphiques.'
+    CATEGORY: 'Boutique'
+  SilverShop\Dashboard\Widget\AbstractWidget:
+    DELTA_NEW: 'nouveau'
+  SilverShop\Dashboard\Widget\Core\RevenueWidget:
+    TITLE: 'Chiffre d''affaires'
+  SilverShop\Dashboard\Widget\Core\OrdersWidget:
+    TITLE: 'Commandes'
+  SilverShop\Dashboard\Widget\Core\AverageOrderValueWidget:
+    TITLE: 'Panier moyen'
+  SilverShop\Dashboard\Widget\Core\PendingFulfilmentWidget:
+    TITLE: 'À expédier'
+    CAPTION: 'Payées ou en traitement, en attente d''expédition'
+  SilverShop\Dashboard\Widget\Core\OrderStatusFunnelWidget:
+    TITLE: 'Entonnoir des statuts de commande'
+  SilverShop\Dashboard\Widget\Core\TopProductsWidget:
+    TITLE: 'Meilleurs produits'
+    EMPTY: 'Aucune vente sur cette période.'
+    COL_PRODUCT: 'Produit'
+    COL_UNITS: 'Unités'
+    COL_REVENUE: 'Chiffre d''affaires'
+  SilverShop\Dashboard\Widget\Core\RecentOrdersWidget:
+    TITLE: 'Commandes récentes'
+    EMPTY: 'Aucune commande pour le moment.'
+    COL_REF: 'Référence'
+    COL_CUSTOMER: 'Client'
+    COL_STATUS: 'Statut'
+    COL_PLACED: 'Passée le'
+    COL_TOTAL: 'Total'
+  SilverShop\Dashboard\Widget\Gated\CartsRecoveredWidget:
+    TITLE: 'Paniers récupérés'
+    CAPTION: '%d%% récupérés · 30 derniers jours'
+  SilverShop\Dashboard\Widget\Gated\LowStockWidget:
+    TITLE: 'Stock faible / épuisé'
+    CAPTION: 'articles au seuil ou en dessous'
+  SilverShop\Dashboard\Widget\Gated\NewsletterSignupsWidget:
+    TITLE: 'Inscriptions à la newsletter'
+    CAPTION: '30 derniers jours'
+  SilverShop\Dashboard\Widget\Gated\ReviewsToModerateWidget:
+    TITLE: 'Avis à modérer'
+    CAPTION: 'en attente d''approbation'
