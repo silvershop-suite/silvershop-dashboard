@@ -10,7 +10,7 @@ nl:
     RANGE_7: 'Laatste 7 dagen'
     RANGE_30: 'Laatste 30 dagen'
     RANGE_CUSTOM: 'Aangepast'
-    NOWIDGETS: 'Er zijn geen dashboardwidgets voor u beschikbaar.'
+    NOWIDGETS: 'Er zijn geen dashboardwidgets voor je beschikbaar.'
     UPDATED: 'Bijgewerkt {time}'
     KPI_REVENUE: 'Omzet'
     KPI_ORDERS: 'Bestellingen'
