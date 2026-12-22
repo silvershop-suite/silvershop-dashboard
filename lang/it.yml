@@ -63,10 +63,10 @@ it:
     TITLE: 'Ordini'
     EMPTY: 'Nessun ordine.'
   SilverShop\Dashboard\Widget\Core\OrdersToHandleWidget:
-    TITLE: 'Da evadere'
+    TITLE: 'Da fare'
     EMPTY: 'Niente da evadere.'
   SilverShop\Dashboard\Widget\Core\RecentOrdersWidget:
-    TITLE: 'Ordini recenti'
+    TITLE: 'Ultimi ordini'
     EMPTY: 'Ancora nessun ordine.'
     COL_REF: 'Riferimento'
     COL_CUSTOMER: 'Cliente'

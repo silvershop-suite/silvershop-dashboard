@@ -27,7 +27,7 @@ class RecentOrdersWidget extends OrderListWidget
 
     public function getTitle(): string
     {
-        return $this->title !== '' ? $this->title : _t(self::class . '.TITLE', 'Recent orders');
+        return $this->title !== '' ? $this->title : _t(self::class . '.TITLE', 'Newest orders');
     }
 
     public function getEmptyText(): string

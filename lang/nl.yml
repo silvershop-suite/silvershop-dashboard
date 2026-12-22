@@ -63,10 +63,10 @@ nl:
     TITLE: 'Bestellingen'
     EMPTY: 'Geen bestellingen.'
   SilverShop\Dashboard\Widget\Core\OrdersToHandleWidget:
-    TITLE: 'Af te handelen'
+    TITLE: 'Nog te doen'
     EMPTY: 'Niets af te handelen.'
   SilverShop\Dashboard\Widget\Core\RecentOrdersWidget:
-    TITLE: 'Recente bestellingen'
+    TITLE: 'Nieuwste bestellingen'
     EMPTY: 'Nog geen bestellingen.'
     COL_REF: 'Referentie'
     COL_CUSTOMER: 'Klant'

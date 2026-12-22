@@ -63,7 +63,7 @@ de:
     TITLE: 'Bestellungen'
     EMPTY: 'Keine Bestellungen.'
   SilverShop\Dashboard\Widget\Core\OrdersToHandleWidget:
-    TITLE: 'Zu bearbeiten'
+    TITLE: 'Noch zu tun'
     EMPTY: 'Nichts zu bearbeiten.'
   SilverShop\Dashboard\Widget\Core\RecentOrdersWidget:
     TITLE: 'Neueste Bestellungen'

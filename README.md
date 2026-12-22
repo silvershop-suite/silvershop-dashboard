@@ -49,8 +49,8 @@ SilverShop\Dashboard\DashboardAdmin:
     top-products: { width: 12, sort: 15 }     # the top products right under the tiles
 ```
 
-By default: four tiles (to fulfil, orders, revenue, average order value), then the lists **Orders to handle** (paid or
-being processed, oldest first) and **Recent orders**, then the tiles of installed modules, then the charts.
+By default: four tiles (to fulfil, orders, revenue, average order value), then the lists **To do** (paid or being
+processed, oldest first) and **Newest orders** (every status, newest first), then the tiles of installed modules, then the charts.
 
 | Identifier | Panel |
 |---|---|

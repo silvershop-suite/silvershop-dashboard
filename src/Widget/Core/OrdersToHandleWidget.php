@@ -20,7 +20,7 @@ class OrdersToHandleWidget extends OrderListWidget
 
     public function getTitle(): string
     {
-        return $this->title !== '' ? $this->title : _t(self::class . '.TITLE', 'Orders to handle');
+        return $this->title !== '' ? $this->title : _t(self::class . '.TITLE', 'To do');
     }
 
     public function getEmptyText(): string

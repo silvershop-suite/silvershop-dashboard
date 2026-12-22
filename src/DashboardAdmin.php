@@ -79,10 +79,10 @@ class DashboardAdmin extends LeftAndMain
         'reviews-to-moderate' => ['width' => 3, 'sort' => 80],
         'carts-recovered' => ['width' => 3, 'sort' => 90],
         'newsletter-signups' => ['width' => 3, 'sort' => 100],
-        'revenue-over-time' => ['width' => 12, 'sort' => 110],
-        'order-status-funnel' => ['width' => 6, 'sort' => 120],
-        'top-products' => ['width' => 6, 'sort' => 130],
-        'orders-over-time' => ['width' => 12, 'sort' => 140],
+        'order-status-funnel' => ['width' => 6, 'sort' => 110],
+        'top-products' => ['width' => 6, 'sort' => 120],
+        'revenue-over-time' => ['width' => 6, 'sort' => 130],
+        'orders-over-time' => ['width' => 6, 'sort' => 140],
     ];
 
     private ?DashboardContext $dashboardContext = null;
