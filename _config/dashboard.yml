@@ -27,6 +27,7 @@ SilverShop\Dashboard\Widget\DashboardWidgetRegistry:
     order-status-funnel: '%$SilverShop\Dashboard\Widget\Core\OrderStatusFunnelWidget'
     top-products: '%$SilverShop\Dashboard\Widget\Core\TopProductsWidget'
     recent-orders: '%$SilverShop\Dashboard\Widget\Core\RecentOrdersWidget'
+    orders-to-handle: '%$SilverShop\Dashboard\Widget\Core\OrdersToHandleWidget'
     # Module-gated KPI tiles (bottom row) — each is inert until its backing module is installed.
     low-stock: '%$SilverShop\Dashboard\Widget\Gated\LowStockWidget'
     reviews-to-moderate: '%$SilverShop\Dashboard\Widget\Gated\ReviewsToModerateWidget'

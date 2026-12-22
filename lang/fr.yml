@@ -59,6 +59,12 @@ fr:
     COL_PRODUCT: 'Produit'
     COL_UNITS: 'Unités'
     COL_REVENUE: 'Chiffre d''affaires'
+  SilverShop\Dashboard\Widget\Core\OrderListWidget:
+    TITLE: 'Commandes'
+    EMPTY: 'Aucune commande.'
+  SilverShop\Dashboard\Widget\Core\OrdersToHandleWidget:
+    TITLE: 'À traiter'
+    EMPTY: 'Rien à traiter.'
   SilverShop\Dashboard\Widget\Core\RecentOrdersWidget:
     TITLE: 'Commandes récentes'
     EMPTY: 'Aucune commande pour le moment.'

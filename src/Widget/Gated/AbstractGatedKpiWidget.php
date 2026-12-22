@@ -5,6 +5,9 @@ declare(strict_types=1);
 namespace SilverShop\Dashboard\Widget\Gated;
 
 use SilverShop\Dashboard\Widget\AbstractWidget;
+use SilverStripe\Security\Member;
+use SilverStripe\Security\Permission;
+use SilverStripe\Security\Security;
 
 /**
  * Base for the module-gated KPI tiles on the dashboard's bottom row (low stock, reviews to moderate,
@@ -29,5 +32,27 @@ abstract class AbstractGatedKpiWidget extends AbstractWidget
     public function isAvailable(): bool
     {
         return class_exists($this->backingClass());
+    }
+
+    /**
+     * The CMS section of the module behind the tile, or null. A member also needs access to that section: a tile
+     * only shows what its viewer may see there (the dashboard permission alone isn't enough).
+     */
+    protected function sectionClass(): ?string
+    {
+        return null;
+    }
+
+    public function canView(?Member $member = null): bool
+    {
+        if (!parent::canView($member)) {
+            return false;
+        }
+        $section = $this->sectionClass();
+        if ($section === null || !class_exists($section)) {
+            return true;
+        }
+
+        return Permission::checkMember($member ?: Security::getCurrentUser(), 'CMS_ACCESS_' . $section);
     }
 }

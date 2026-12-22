@@ -59,6 +59,12 @@ it:
     COL_PRODUCT: 'Prodotto'
     COL_UNITS: 'Unità'
     COL_REVENUE: 'Fatturato'
+  SilverShop\Dashboard\Widget\Core\OrderListWidget:
+    TITLE: 'Ordini'
+    EMPTY: 'Nessun ordine.'
+  SilverShop\Dashboard\Widget\Core\OrdersToHandleWidget:
+    TITLE: 'Da evadere'
+    EMPTY: 'Niente da evadere.'
   SilverShop\Dashboard\Widget\Core\RecentOrdersWidget:
     TITLE: 'Ordini recenti'
     EMPTY: 'Ancora nessun ordine.'

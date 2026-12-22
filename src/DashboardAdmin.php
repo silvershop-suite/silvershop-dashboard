@@ -10,9 +10,9 @@ use SilverShop\Dashboard\Forms\DashboardChartField;
 use SilverShop\Dashboard\Forms\DashboardKpiField;
 use SilverShop\Dashboard\Forms\DashboardListField;
 use SilverShop\Dashboard\Security\DashboardPermissionProvider;
+use SilverShop\Dashboard\Widget\DashboardOrderListWidget;
 use SilverShop\Dashboard\Widget\DashboardWidget;
 use SilverShop\Dashboard\Widget\DashboardWidgetRegistry;
-use SilverShop\Model\Order;
 use SilverStripe\Admin\AdminRootController;
 use SilverStripe\Admin\LeftAndMain;
 use SilverStripe\Control\Controller;
@@ -59,7 +59,40 @@ class DashboardAdmin extends LeftAndMain
      */
     private static string|array $required_permission_codes = DashboardPermissionProvider::ACCESS_DASHBOARD;
 
+    /**
+     * The panels, top to bottom by `sort`, each `width` columns of 12 (a row is full at 12). `false` leaves one out.
+     * Built in: the tiles revenue, orders, aov, pending-fulfilment; the charts revenue-over-time, orders-over-time,
+     * order-status-funnel, top-products. Any widget in {@see DashboardWidgetRegistry} can be listed by its identifier:
+     * a list of orders ({@see DashboardOrderListWidget}) or a tile. A widget whose module isn't installed, or that the
+     * member may not see, is left out.
+     *
+     * @var array<string, array{width?: int, sort?: int}|false|null>
+     */
+    private static array $panels = [
+        'pending-fulfilment' => ['width' => 3, 'sort' => 10],
+        'orders' => ['width' => 3, 'sort' => 20],
+        'revenue' => ['width' => 3, 'sort' => 30],
+        'aov' => ['width' => 3, 'sort' => 40],
+        'orders-to-handle' => ['width' => 6, 'sort' => 50],
+        'recent-orders' => ['width' => 6, 'sort' => 60],
+        'low-stock' => ['width' => 3, 'sort' => 70],
+        'reviews-to-moderate' => ['width' => 3, 'sort' => 80],
+        'carts-recovered' => ['width' => 3, 'sort' => 90],
+        'newsletter-signups' => ['width' => 3, 'sort' => 100],
+        'revenue-over-time' => ['width' => 12, 'sort' => 110],
+        'order-status-funnel' => ['width' => 6, 'sort' => 120],
+        'top-products' => ['width' => 6, 'sort' => 130],
+        'orders-over-time' => ['width' => 12, 'sort' => 140],
+    ];
+
     private ?DashboardContext $dashboardContext = null;
+
+    /**
+     * getData() per widget for this request: a tile and a chart of the same widget ask once.
+     *
+     * @var array<string, array<string, mixed>>
+     */
+    private array $widgetDataCache = [];
 
     protected function init(): void
     {
@@ -89,63 +122,15 @@ class DashboardAdmin extends LeftAndMain
      */
     public function getEditForm($id = null, $fields = null): Form
     {
-        // name => [title, column span (of 12)]. Order = top-to-bottom; rows auto-flow when spans reach 12.
-        $spec = [
-            'ssd_revenue' => [_t(self::class . '.KPI_REVENUE', 'Revenue'), 3],
-            'ssd_orders' => [_t(self::class . '.KPI_ORDERS', 'Orders'), 3],
-            'ssd_aov' => [_t(self::class . '.KPI_AOV', 'Average order value'), 3],
-            'ssd_pending' => [_t(self::class . '.KPI_PENDING', 'Pending fulfilment'), 3],
-            'ssd_revenue_over_time' => [_t(self::class . '.REVENUE_OVER_TIME', 'Revenue over time'), 12],
-            'ssd_recent_orders' => [_t(self::class . '.RECENT_ORDERS', 'Recent orders'), 6],
-            'ssd_funnel' => [_t(self::class . '.ORDER_STATUS_FUNNEL', 'Order status funnel'), 6],
-            'ssd_top_products' => [_t(self::class . '.TOP_PRODUCTS', 'Top products'), 6],
-            'ssd_orders_over_time' => [_t(self::class . '.ORDERS_OVER_TIME', 'Orders over time'), 6],
-        ];
-
         $panels = [];
         $columns = [];
-        foreach ($spec as $name => [$title, $span]) {
-            $panel = PanelField::create($name, $title);
-
-            $body = $this->panelBody($name, $title);
-            if ($body instanceof DashboardKpiField) {
-                // The KPI tile renders its own label inside (per the design) — hide the panel head bar.
-                $panel->addExtraClass('ssd-panel--kpi');
-                $panel->push($body);
-            } elseif ($body instanceof FormField) {
-                $panel->push($body);
-                if ($name === 'ssd_recent_orders') {
-                    $panel->setActions(
-                        '<a href="' . AdminRootController::admin_url('orders')
-                        . '" class="ssd-panel__action">'
-                        . _t(self::class . '.ALL_ORDERS', 'All orders →') . '</a>'
-                    );
-                }
-            } else {
-                // Not filled yet: laid out empty now, filled with its real component in a later step.
-                $panel->addExtraClass('ssd-panel--placeholder');
-            }
-
-            $panels[] = $panel;
-            $columns[$name] = ['xs' => $span];
-        }
-
-        // Bottom row: module-gated KPI tiles — only those whose backing module is installed and that the
-        // member may view (each is a registered DashboardWidget; absent modules simply don't appear).
-        $member = Security::getCurrentUser();
-        $registry = Injector::inst()->get(DashboardWidgetRegistry::class);
-        foreach (['low-stock', 'reviews-to-moderate', 'carts-recovered', 'newsletter-signups'] as $identifier) {
-            $widget = $registry->get($identifier);
-            if (!$widget instanceof DashboardWidget || !$widget->canView($member)) {
+        foreach ($this->panelList() as $identifier => $width) {
+            $panel = $this->buildPanel($identifier);
+            if (!$panel instanceof PanelField) {
                 continue;
             }
-
-            $name = 'ssd_' . str_replace('-', '_', $identifier);
-            $panel = PanelField::create($name, $widget->getTitle())->addExtraClass('ssd-panel--kpi');
-            $panel->push($this->gatedKpiField($widget));
-
             $panels[] = $panel;
-            $columns[$name] = ['xs' => 3];
+            $columns[$panel->getName()] = ['xs' => $width];
         }
 
         // Extension point: add / remove / reorder dashboard panels before the grid is built. Each entry
@@ -177,31 +162,94 @@ class DashboardAdmin extends LeftAndMain
     }
 
     /**
-     * The real component for a panel body, or null when the panel is still an empty placeholder (filled
-     * in a later step). Captions are the view-side descriptors for each KPI (the widgets own the data).
+     * The panels to show, in order: identifier => width (1 to 12), from {@see self::$panels}.
+     *
+     * @return array<string, int>
      */
-    private function panelBody(string $name, string $label = ''): ?FormField
+    public function panelList(): array
     {
-        return match ($name) {
-            'ssd_revenue' => $this->kpiField('revenue', $label, _t(self::class . '.CAP_REVENUE', 'Paid-order revenue')),
-            'ssd_orders' => $this->kpiField(
-                'orders',
-                $label,
-                _t(self::class . '.CAP_ORDERS', 'Paid orders, excl. carts & cancelled')
-            ),
-            'ssd_aov' => $this->kpiField('aov', $label, _t(self::class . '.CAP_AOV', 'Revenue ÷ paid orders')),
-            'ssd_pending' => $this->kpiField(
-                'pending-fulfilment',
-                $label,
-                _t(self::class . '.CAP_PENDING', 'awaiting dispatch →')
-            )->setNotePill(_t(self::class . '.NOTE_PENDING', 'Paid + Processing'), 'neutral'),
-            'ssd_revenue_over_time' => $this->revenueChartField(),
-            'ssd_funnel' => $this->funnelChartField(),
-            'ssd_orders_over_time' => $this->ordersOverTimeChartField(),
-            'ssd_top_products' => $this->topProductsChartField(),
-            'ssd_recent_orders' => $this->recentOrdersListField(),
-            default => null,
-        };
+        $entries = [];
+        $position = 0;
+        foreach ((array) static::config()->get('panels') as $identifier => $settings) {
+            if (!is_array($settings)) {
+                continue;
+            }
+            $width = max(1, min(12, (int) ($settings['width'] ?? 6)));
+            $entries[] = [(int) ($settings['sort'] ?? 1000), $position++, (string) $identifier, $width];
+        }
+        usort($entries, static fn (array $a, array $b): int => [$a[0], $a[1]] <=> [$b[0], $b[1]]);
+
+        $list = [];
+        foreach ($entries as [, , $identifier, $width]) {
+            $list[$identifier] = $width;
+        }
+
+        return $list;
+    }
+
+    /**
+     * The panel for one identifier, or null when there is none to show (unknown, module not installed, no access).
+     */
+    private function buildPanel(string $identifier): ?PanelField
+    {
+        $name = 'ssd_' . str_replace('-', '_', $identifier);
+        $kpis = [
+            'revenue' => [_t(self::class . '.KPI_REVENUE', 'Revenue'), _t(self::class . '.CAP_REVENUE', 'Paid-order revenue')],
+            'orders' => [_t(self::class . '.KPI_ORDERS', 'Orders'), _t(self::class . '.CAP_ORDERS', 'Paid orders, excl. carts & cancelled')],
+            'aov' => [_t(self::class . '.KPI_AOV', 'Average order value'), _t(self::class . '.CAP_AOV', 'Revenue ÷ paid orders')],
+            'pending-fulfilment' => [_t(self::class . '.KPI_PENDING', 'Pending fulfilment'), _t(self::class . '.CAP_PENDING', 'awaiting dispatch →')],
+        ];
+        if (isset($kpis[$identifier])) {
+            [$title, $caption] = $kpis[$identifier];
+            $field = $this->kpiField($identifier, $title, $caption);
+            if ($identifier === 'pending-fulfilment') {
+                $field->setNotePill(_t(self::class . '.NOTE_PENDING', 'Paid + Processing'), 'neutral');
+            }
+
+            return $this->panel($name, $title, $field, true);
+        }
+
+        $charts = [
+            'revenue-over-time' => [_t(self::class . '.REVENUE_OVER_TIME', 'Revenue over time'), fn () => $this->revenueChartField()],
+            'orders-over-time' => [_t(self::class . '.ORDERS_OVER_TIME', 'Orders over time'), fn () => $this->ordersOverTimeChartField()],
+            'order-status-funnel' => [_t(self::class . '.ORDER_STATUS_FUNNEL', 'Order status funnel'), fn () => $this->funnelChartField()],
+            'top-products' => [_t(self::class . '.TOP_PRODUCTS', 'Top products'), fn () => $this->topProductsChartField()],
+        ];
+        if (isset($charts[$identifier])) {
+            [$title, $build] = $charts[$identifier];
+
+            return $this->panel($name, $title, $build());
+        }
+
+        $widget = Injector::inst()->get(DashboardWidgetRegistry::class)->get($identifier);
+        if (!$widget instanceof DashboardWidget || !$widget->canView(Security::getCurrentUser())) {
+            return null;
+        }
+        if ($widget instanceof DashboardOrderListWidget) {
+            $panel = $this->panel($name, $widget->getTitle(), $this->orderListField($widget));
+            $panel->setActions(
+                '<a href="' . AdminRootController::admin_url('orders') . '" class="ssd-panel__action">'
+                . _t(self::class . '.ALL_ORDERS', 'All orders →') . '</a>'
+            );
+
+            return $panel;
+        }
+
+        return $this->panel($name, $widget->getTitle(), $this->gatedKpiField($widget), true);
+    }
+
+    /**
+     * A card with one component in it; a tile renders its own label, so its head bar is hidden.
+     */
+    private function panel(string $name, string $title, FormField $body, bool $tile = false): PanelField
+    {
+        $panel = PanelField::create($name, $title);
+        $panel->push($body);
+        if ($tile) {
+            $panel->addExtraClass('ssd-panel--kpi');
+        }
+
+        return $panel;
     }
 
     /**
@@ -320,11 +368,19 @@ class DashboardAdmin extends LeftAndMain
      *
      * @return array<string, mixed>
      */
+    /**
+     * @return array<string, mixed>
+     */
     private function widgetData(string $identifier): array
     {
-        $widget = Injector::inst()->get(DashboardWidgetRegistry::class)->get($identifier);
+        if (!array_key_exists($identifier, $this->widgetDataCache)) {
+            $widget = Injector::inst()->get(DashboardWidgetRegistry::class)->get($identifier);
+            $this->widgetDataCache[$identifier] = $widget instanceof DashboardWidget
+                ? $widget->getData($this->getDashboardContext())
+                : [];
+        }
 
-        return $widget instanceof DashboardWidget ? $widget->getData($this->getDashboardContext()) : [];
+        return $this->widgetDataCache[$identifier];
     }
 
     /**
@@ -356,7 +412,7 @@ class DashboardAdmin extends LeftAndMain
         $field->setLabel($label)->setSubLabel($caption);
 
         if ($widget instanceof DashboardWidget) {
-            $data = $widget->getData($this->getDashboardContext());
+            $data = $this->widgetData($widgetIdentifier);
 
             $series = array_map(
                 static fn ($point): float => is_array($point) ? (float) ($point['value'] ?? 0) : (float) $point,
@@ -377,7 +433,7 @@ class DashboardAdmin extends LeftAndMain
      */
     private function gatedKpiField(DashboardWidget $widget): DashboardKpiField
     {
-        $data = $widget->getData($this->getDashboardContext());
+        $data = $this->widgetData($widget->getIdentifier());
 
         $field = DashboardKpiField::create('gkpi_' . str_replace('-', '_', $widget->getIdentifier()));
         $field->setLabel($widget->getTitle())
@@ -397,11 +453,10 @@ class DashboardAdmin extends LeftAndMain
      * chrome) with a status badge and a right-aligned total. Carts excluded; newest first (Order's
      * default sort); each row links to the order via its CMSEditLink (see OrderCMSEditLinkExtension).
      */
-    private function recentOrdersListField(): DashboardListField
+    private function orderListField(DashboardOrderListWidget $widget): DashboardListField
     {
-        return DashboardListField::create('RecentOrdersList')
-            ->setList(Order::get()->exclude('Status', 'Cart'))
-            ->setLimit(8)
+        return DashboardListField::create('list_' . str_replace('-', '_', $widget->getIdentifier()))
+            ->setList($widget->orders($this->getDashboardContext()))
             ->setColumns([
                 'Reference' => _t(self::class . '.COL_REFERENCE', 'Order'),
                 'Name' => _t(self::class . '.COL_CUSTOMER', 'Customer'),
@@ -416,13 +471,9 @@ class DashboardAdmin extends LeftAndMain
                     'format' => 'currency',
                 ],
             ])
-            ->setEmptyText(_t(self::class . '.NO_ORDERS', 'No orders yet.'));
+            ->setEmptyText($widget->getEmptyText());
     }
 
-    /**
-     * The window every widget renders for, derived once from the request (?range / ?from / ?to /
-     * ?compare).
-     */
     public function getDashboardContext(): DashboardContext
     {
         if (!$this->dashboardContext instanceof DashboardContext) {

@@ -4,65 +4,34 @@ declare(strict_types=1);
 
 namespace SilverShop\Dashboard\Widget\Core;
 
-use SilverShop\Dashboard\DashboardContext;
-use SilverShop\Dashboard\Widget\AbstractWidget;
-use SilverShop\Model\Order;
 use SilverStripe\Core\Config\Configurable;
 
 /**
- * Recent activity feed: the latest placed orders (Cart excluded), newest first. This is the only baseline
- * widget that is not an aggregate — it is a bounded ORM list (limit N, no per-row queries), so it stays
- * cheap. Each row deep-links to the order's CMS edit screen when core exposes one.
+ * The newest placed orders, every status.
  */
-class RecentOrdersWidget extends AbstractWidget
+class RecentOrdersWidget extends OrderListWidget
 {
     use Configurable;
 
     /**
-     * How many recent orders to list.
+     * How many orders to show.
      */
     private static int $limit = 8;
 
-    public function getIdentifier(): string
+    protected string $identifier = 'recent-orders';
+
+    public function __construct()
     {
-        return 'recent-orders';
+        $this->setLimit((int) static::config()->get('limit'));
     }
 
     public function getTitle(): string
     {
-        return _t(self::class . '.TITLE', 'Recent orders');
+        return $this->title !== '' ? $this->title : _t(self::class . '.TITLE', 'Recent orders');
     }
 
-    public function getColumns(): int
+    public function getEmptyText(): string
     {
-        return 12;
-    }
-
-    public function getData(DashboardContext $context): array
-    {
-        $limit = max(1, (int) $this->config()->get('limit'));
-        $hidden = array_values((array) Order::config()->get('hidden_status'));
-
-        $orders = Order::get()->limit($limit);
-        if (!empty($hidden)) {
-            $orders = $orders->exclude('Status', $hidden);
-        }
-
-        $rows = [];
-        foreach ($orders as $order) {
-            $rows[] = [
-                'reference' => (string) $order->getReference(),
-                'name' => (string) $order->getName(),
-                'total' => (float) $order->Total,
-                'status' => (string) $order->Status,
-                'statusLabel' => (string) $order->getStatusI18N(),
-                'placed' => (string) $order->dbObject('Placed')->Nice(),
-                'cmsLink' => $order->hasMethod('CMSEditLink') ? (string) $order->CMSEditLink() : '',
-            ];
-        }
-
-        return [
-            'rows' => $rows,
-        ];
+        return _t(self::class . '.EMPTY', 'No orders yet.');
     }
 }

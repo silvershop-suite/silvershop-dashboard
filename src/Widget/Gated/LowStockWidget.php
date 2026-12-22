@@ -41,13 +41,12 @@ class LowStockWidget extends AbstractGatedKpiWidget
 
         $threshold = max(0, (int) $this->config()->get('low_stock_threshold'));
 
-        $count = 0;
-        foreach (ProductWarehouseStock::get()->filter('Unlimited', 0) as $stock) {
-            $quantity = $stock->Quantity;
-            if (is_numeric($quantity) && (int) $quantity <= $threshold) {
-                $count++;
-            }
-        }
+        // One count in the database (Quantity is a text column): before, every stock row was loaded into PHP.
+        $count = ProductWarehouseStock::get()
+            ->filter('Unlimited', 0)
+            ->exclude('Quantity', ['', null])
+            ->where(['("Quantity" + 0) <= ?' => $threshold])
+            ->count();
 
         return [
             'valueFormatted' => (string) $count,

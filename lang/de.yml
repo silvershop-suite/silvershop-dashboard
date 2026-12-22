@@ -59,6 +59,12 @@ de:
     COL_PRODUCT: 'Produkt'
     COL_UNITS: 'Stück'
     COL_REVENUE: 'Umsatz'
+  SilverShop\Dashboard\Widget\Core\OrderListWidget:
+    TITLE: 'Bestellungen'
+    EMPTY: 'Keine Bestellungen.'
+  SilverShop\Dashboard\Widget\Core\OrdersToHandleWidget:
+    TITLE: 'Zu bearbeiten'
+    EMPTY: 'Nichts zu bearbeiten.'
   SilverShop\Dashboard\Widget\Core\RecentOrdersWidget:
     TITLE: 'Neueste Bestellungen'
     EMPTY: 'Noch keine Bestellungen.'

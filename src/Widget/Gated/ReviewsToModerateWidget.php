@@ -28,6 +28,11 @@ class ReviewsToModerateWidget extends AbstractGatedKpiWidget
         return Review::class;
     }
 
+    protected function sectionClass(): string
+    {
+        return 'SilverShop\\Reviews\\Admin\\ReviewsAdmin';
+    }
+
     public function getData(DashboardContext $context): array
     {
         if (!$this->isAvailable()) {

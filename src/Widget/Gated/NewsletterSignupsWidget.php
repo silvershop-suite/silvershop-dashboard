@@ -28,6 +28,11 @@ class NewsletterSignupsWidget extends AbstractGatedKpiWidget
         return NewsletterSubscription::class;
     }
 
+    protected function sectionClass(): string
+    {
+        return 'SilverShop\\Newsletter\\Admin\\NewsletterAdmin';
+    }
+
     public function getData(DashboardContext $context): array
     {
         if (!$this->isAvailable()) {

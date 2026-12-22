@@ -28,6 +28,11 @@ class CartsRecoveredWidget extends AbstractGatedKpiWidget
         return CartRecovery::class;
     }
 
+    protected function sectionClass(): string
+    {
+        return 'SilverShop\\AbandonedCart\\Admin\\AbandonedCartAdmin';
+    }
+
     public function getData(DashboardContext $context): array
     {
         if (!$this->isAvailable()) {

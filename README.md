@@ -34,10 +34,51 @@ Then run `dev/build?flush=1`. A **Dashboard** entry appears near the top of the 
 with the *Access the shop dashboard* permission (`SHOP_ACCESS_Dashboard`); `ADMIN` and "access all CMS
 sections" see it automatically.
 
-> **Chart.js:** this package ships a **placeholder** at `client/thirdparty/chart.umd.min.js`. Drop in the
-> real Chart.js 4.4.1 UMD build (MIT) — see the comment at the top of that file — or point
-> `DashboardAdmin::init()` at a CDN copy. Until then the dashboard still works: each chart widget shows its
-> **data table** fallback instead of a canvas (no errors).
+Charts are drawn with Chart.js 4.4.1 (MIT), included in `client/thirdparty/` with its licence, so the CMS needs no
+outside request. Without JavaScript each chart shows its numbers as a table.
+
+## Which panels, in which order
+
+Every shop chooses its panels in YAML: which ones, their order (`sort`, low first) and their width (`width`, of 12;
+a row is full at 12). `false` leaves one out.
+
+```yaml
+SilverShop\Dashboard\DashboardAdmin:
+  panels:
+    revenue-over-time: false                  # no revenue chart
+    top-products: { width: 12, sort: 15 }     # the top products right under the tiles
+```
+
+By default: four tiles (to fulfil, orders, revenue, average order value), then the lists **Orders to handle** (paid or
+being processed, oldest first) and **Recent orders**, then the tiles of installed modules, then the charts.
+
+| Identifier | Panel |
+|---|---|
+| `pending-fulfilment`, `orders`, `revenue`, `aov` | tiles with the number for the chosen period |
+| `orders-to-handle`, `recent-orders` | lists of orders |
+| `low-stock`, `reviews-to-moderate`, `carts-recovered`, `newsletter-signups` | tiles of silvershop/stock, reviews, abandoned-cart, newsletter; only when the module is installed and the member may open its CMS section |
+| `revenue-over-time`, `orders-over-time`, `order-status-funnel`, `top-products` | charts |
+
+A list of your own, for example the orders for a workshop:
+
+```yaml
+SilverStripe\Core\Injector\Injector:
+  App\Dashboard\WorkshopOrders:
+    class: SilverShop\Dashboard\Widget\Core\OrderListWidget
+    properties:
+      Identifier: workshop-orders
+      Title: 'Workshops'
+      Categories: [workshops]          # URL segments or IDs of product categories
+      Statuses: [Paid, Processing]     # empty: every placed order
+      Sort: oldest                     # or newest
+      Limit: 8
+SilverShop\Dashboard\Widget\DashboardWidgetRegistry:
+  widgets:
+    workshop-orders: '%$App\Dashboard\WorkshopOrders'
+SilverShop\Dashboard\DashboardAdmin:
+  panels:
+    workshop-orders: { width: 6, sort: 55 }
+```
 
 ## How it works
 
@@ -65,7 +106,9 @@ sections" see it automatically.
 
 Other modules add dashboard widgets **without touching this one**. Implement
 `SilverShop\Dashboard\Widget\DashboardWidget` (or extend `AbstractWidget` for the money/delta/aggregate
-helpers), then register it from your module's own `_config`, guarded by `moduleexists`:
+helpers), register it from your module's own `_config`, guarded by `moduleexists`, and give it a place under
+`DashboardAdmin.panels`. A widget that implements `DashboardOrderListWidget` shows as a list of orders; any other
+widget as a tile with its `valueFormatted`, `caption` and `note`.
 
 ```php
 namespace SilverShop\Stock\Dashboard;
@@ -119,26 +162,17 @@ The registry (`DashboardWidgetRegistry`, the same `Configurable` + `Injectable` 
 other provider registries) exposes `all()` (every registered widget), `get($id)` and `available($member)`
 (the filtered list the section renders).
 
-## Deferred to follow-ups
+## Not built yet
 
-This release is the **bootable baseline**. Intentionally **not** built yet (planned for follow-ups):
+- **Per-user layout**: each member showing, hiding and ordering panels, drag and drop. The layout per shop is the
+  `panels` setting above.
+- **Refresh per panel** and an optional interval, instead of reloading the page.
+- **Cached numbers**: every panel counts live for now (each widget once per page).
+- **Compare** with the same period last year, **export** per panel, a scheduled **email**.
+- **Several currencies**: one base currency is assumed.
 
-- **Per-user layout** — a `MemberDashboardConfig` model to show/hide and order widgets per member, then
-  **drag-reorder + resize**.
-- **Per-widget JSON AJAX refresh** — live, per-card refresh endpoints (and an opt-in interval poll)
-  instead of the current `GET`-form full reload; the data-passing is already JSON-in-page, ready for it.
-- **Short-TTL cached aggregates** — a PSR-16 `DashboardCache` pool keyed by widget + range + member, a
-  per-widget "last updated" age, and opportunistic invalidation on `Order` write. v1 computes live.
-- **Module-gated widgets shipping from their own modules** — low/out-of-stock, reviews-to-moderate,
-  abandoned-vs-recovered carts, newsletter signups, refunds/returns, traffic, top/zero-result searches.
-  The registry seam and `suggest` list are in place; the widget classes ship from each feature module.
-- **Compare-everywhere** incl. same-period-last-year; **export** (PNG/CSV/PDF per widget); **saved views
-  / segments**; a scheduled **email digest**.
-- **Site-default layout** — a `SiteConfig`-level default widget set/order an admin sets, with
-  "reset to default".
-- **Opt-in "make the dashboard the CMS landing page"**.
-- **Multi-currency** — v1 assumes a single base currency (`SUM(Total)` raw, formatted via core's
-  `Currency`).
+The dashboard is the page the CMS opens on. To open on Pages again:
+`SilverStripe\Admin\AdminRootController.default_panel: SilverStripe\CMS\Controllers\CMSMain`.
 
 ## Credits
 

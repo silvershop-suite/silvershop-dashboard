@@ -59,6 +59,12 @@ nl:
     COL_PRODUCT: 'Product'
     COL_UNITS: 'Aantal'
     COL_REVENUE: 'Omzet'
+  SilverShop\Dashboard\Widget\Core\OrderListWidget:
+    TITLE: 'Bestellingen'
+    EMPTY: 'Geen bestellingen.'
+  SilverShop\Dashboard\Widget\Core\OrdersToHandleWidget:
+    TITLE: 'Af te handelen'
+    EMPTY: 'Niets af te handelen.'
   SilverShop\Dashboard\Widget\Core\RecentOrdersWidget:
     TITLE: 'Recente bestellingen'
     EMPTY: 'Nog geen bestellingen.'

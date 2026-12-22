@@ -272,8 +272,9 @@ html[data-bs-theme="dark"] .ssd-dashboard {
 }
 
 /* KPI panels carry no cms-ui head bar — the label lives inside the tile, as in the design. */
-.ssd-dashboard .ssd-panel--kpi .ss-panel__head {
-    display: none;
+/* !important: cms-ui shows the head with `display: block !important` (its PanelHeaderField shape). */
+.ssd-dashboard .ss-panel.ssd-panel--kpi .ss-panel__head {
+    display: none !important;
 }
 
 /* Delta pill — rendered as a cms-ui .ss-badge (semantic colour), with a direction arrow in front. */

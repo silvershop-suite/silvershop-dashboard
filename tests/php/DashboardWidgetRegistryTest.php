@@ -40,6 +40,7 @@ class DashboardWidgetRegistryTest extends SapphireTest
             'order-status-funnel' => OrderStatusFunnelWidget::class,
             'top-products' => TopProductsWidget::class,
             'recent-orders' => RecentOrdersWidget::class,
+            'orders-to-handle' => \SilverShop\Dashboard\Widget\Core\OrdersToHandleWidget::class,
         ];
 
         foreach ($expected as $identifier => $class) {
@@ -66,7 +67,7 @@ class DashboardWidgetRegistryTest extends SapphireTest
         $registry = DashboardWidgetRegistry::create();
 
         $this->logInWithPermission('ADMIN');
-        $this->assertCount(7, $registry->available(), 'an admin sees every baseline widget');
+        $this->assertCount(8, $registry->available(), 'an admin sees every baseline widget');
 
         $this->logOut();
         $this->assertCount(0, $registry->available(), 'an anonymous visitor sees no widgets');
