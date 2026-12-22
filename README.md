@@ -4,9 +4,11 @@ A **pro CMS admin dashboard** for [SilverShop](https://github.com/silvershop/sil
 CMS 6): an at-a-glance overview of the shop with **live KPI cards, sparklines and charts** over cheap,
 indexed order aggregates, driven by a **date-range + compare-to-previous** control.
 
+![The dashboard: tiles, the To do and Newest orders lists, module tiles and charts](docs/images/dashboard.png)
+
 It is the suite's first `LeftAndMain` admin section (every other admin is a `ModelAdmin`). It opens to a
 responsive grid of widget **cards** — revenue trend, orders, average order value, pending fulfilment, the
-order-status funnel, top products and recent orders — and **surfaces / drills through to**
+order lists To do and Newest orders, the order-status funnel and top products — and **surfaces / drills through to**
 `silvershop-suite/reports`, `silvershop-suite/analytics` and `silvershop-suite/order-admin` rather than replacing them.
 
 Every widget is a **guarded provider**: it renders only when its backing data source is installed *and*
