@@ -317,8 +317,9 @@ html[data-bs-theme="dark"] .ssd-dashboard {
     display: none;
 }
 
-/* Chart heights (the container sizes the responsive canvas). */
-.ssd-dashboard .ssd-chart--line.ssd-has-chart { height: 16em; }
+/* Chart heights (the container sizes the responsive canvas). One height for line and bar charts, so two
+ * charts side by side line up, with or without data. */
+.ssd-dashboard .ssd-chart--line.ssd-has-chart,
 .ssd-dashboard .ssd-chart--bar.ssd-has-chart { height: 18em; }
 .ssd-dashboard .ssd-chart--spark { height: 3em; }
 .ssd-dashboard .ssd-chart--spark.ssd-has-chart { height: 3em; }
